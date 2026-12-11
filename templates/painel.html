@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Bem-vindo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="painel-body">
+    <header>
+        <img src="{{ url_for('static', filename='img/logo1.png') }}" alt="Logo do Banco Master" class="logo">
+    </header>
+    <main>
+        <h1 class="saudacoes">Boa tarde, <span class="nome-perfil">{{ nome }}</span>!</h1>
+        <section class="saldo-card" aria-label="Saldo da conta">
+            <p class="saldo-titulo">
+                Saldo (R$)
+                <button type="button" id="btn-olho" class="btn-olho" aria-label="ocultar ou mostrar saldo">
+                    <i class="fa-solid fa-eye" id="olho-saldo"></i>
+                </button>
+            </p>
+            <div class="saldo">
+                <p id="valor-saldo">{{ "%.2f"|format(saldo) }}</p>
+                <a href="{{ url_for('extrato') }}" class="btn-extrato">EXTRATO</a>
+            </div>
+        </section>
+        <section class="cards-opcoes">
+            <div class="card">
+                <a href="{{ url_for('pix') }}">
+                    <i class="fa-brands fa-pix"></i>
+                    <p>PIX</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="{{ url_for('extrato') }}">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <p>EXTRATO</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="{{ url_for('boleto') }}">
+                    <i class="fa-solid fa-barcode"></i>
+                    <p>BOLETO</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="{{ url_for('cofrinho') }}">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                    <p>COFRINHO</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="{{ url_for('cartoes') }}">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <p>CARTÕES</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="{{ url_for('emprestimo') }}">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <p>EMPRÉSTIMO</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="rodape">
+        <p>&copy; 2026 Banco Master • Atendimento 24h</p>
+    </footer>
+    <nav class="menu-inferior" aria-label="Menu de navegação inferior">
+        <ul>
+            <li><a href="{{ url_for('painel') }}" class="menu-item" aria-current="page" aria-label="Início"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ url_for('pix') }}" class="menu-item" aria-label="Pix"><i class="fa-brands fa-pix"></i></a></li>
+            <li><a href="{{ url_for('cartoes') }}" class="menu-item" aria-label="Cartões"><i class="fa-regular fa-credit-card"></i></a></li>
+            <li><a href="{{ url_for('perfil') }}" class="menu-item" aria-label="Perfil"><i class="fa-solid fa-user"></i></a></li>
+        </ul>
+    </nav>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

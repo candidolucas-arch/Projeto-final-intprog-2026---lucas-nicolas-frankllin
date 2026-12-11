@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Seu Banco Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="pagina-inicial">
+    <header>
+        <div class="container">
+            <img src="{{ url_for('static', filename='img/logo1.png') }}" alt="Logo">
+            <nav class="menu-index">
+                <ul>
+                    <li><a href="/cadastro">Abrir Conta</a></li>
+                    <li><a href="/login">Entrar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="conteudo-principal">
+            <h1>Abra sua conta no<br> Banco Master em<br><span>3 minutos</span></h1>
+            <p>Seu banco digital,<br>completo e seguro.</p>
+            <div class="redirecionamentos">
+                <a href="/cadastro" class="botao-primario">Abrir Conta<i class="fa-solid fa-right-to-bracket"></i></a>
+                <a href="/login" class="botao-secundario">Já tenho conta</a>
+            </div>
+        </section>
+    </main>
+    <footer class="rodape-index">
+        <p>&copy; 2026 Banco Master • Todos os direitos reservados • <a href="https://www.bcb.gov.br" target="_blank" rel="noopener noreferrer">Banco Central</a></p>
+    </footer>
+</body>
+</html>

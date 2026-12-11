@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Cartões</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="cartoes-header">
+            <h1 class="titulo-pagina">Cartões</h1>
+        </div>
+    </header>
+    <main>
+        <section class="cartoes">
+            <div class="cartao">
+                <img src="{{ url_for('static', filename='img/cartao-verde.png') }}" alt="Cartão Banco Master">
+            </div>
+            <div class="limite-box">
+                <div class="limite-textos">
+                    <span>Limite utilizado: <strong>R$ {{ "%.2f"|format(fatura) }}</strong></span>
+                    <span>Disponível: <strong>R$ {{ "%.2f"|format(disponivel) }}</strong></span>
+                </div>
+            </div>
+        </section>
+        <section class="fatura-card" aria-labelledby="titulo-fatura">
+            <div class="fatura-topo">
+                <div>
+                    <span id="titulo-fatura" class="fatura-label">Fatura atual</span>
+                    <h2 class="fatura-valor">R$ {{ "%.2f"|format(fatura) }}</h2>
+                </div>
+                <span class="fatura-status">{{ "Aberta" if fatura > 0 else "Paga" }}</span>
+            </div>
+            <form method="POST" class="fatura-botoes">
+                <button type="submit" class="btn-fatura-primario">Pagar fatura</button>
+            </form>
+        </section>
+    </main>
+    <footer class="rodape-cartoes">
+        <p>&copy; 2026 Banco Master • Atendimento 24h</p>
+    </footer>
+    <nav class="menu-inferior" aria-label="Menu de navegação inferior">
+        <ul>
+            <li><a href="{{ url_for('painel') }}" class="menu-item" aria-label="Início"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ url_for('pix') }}" class="menu-item" aria-label="Pix"><i class="fa-brands fa-pix"></i></a></li>
+            <li><a href="{{ url_for('cartoes') }}" class="menu-item" aria-current="page" aria-label="Cartões"><i class="fa-regular fa-credit-card"></i></a></li>
+            <li><a href="{{ url_for('perfil') }}" class="menu-item" aria-label="Perfil"><i class="fa-solid fa-user"></i></a></li>
+        </ul>
+    </nav>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

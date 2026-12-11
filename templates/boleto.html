@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Boleto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="boleto-header">
+        <h1 class="titulo-pagina">Boleto</h1>
+    </header>
+    <main>
+        {% if mensagem %}
+            <p class="aviso-erro">{{ mensagem }}</p>
+        {% endif %}
+        <section class="boletos-salvos">
+            <h2>Boletos próximos do vencimento</h2>
+            {% for boleto in boletos %}
+            <form method="POST" class="boleto-item">
+                <input type="hidden" name="descricao" value="{{ boleto[0] }}">
+                <input type="hidden" name="valor" value="{{ boleto[2] }}">
+                <div class="boleto-info">
+                    <i class="fa-solid {{ boleto[3] }}"></i>
+                    <div>
+                        <p class="boleto-nome">{{ boleto[0] }}</p>
+                        <span class="boleto-vencimento">{{ boleto[1] }}</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-pagar-boleto">PAGAR</button>
+            </form>
+            {% endfor %}
+        </section>
+    </main>
+    <footer class="rodape-boleto">
+        <p>&copy; 2026 Banco Master • Atendimento 24h</p>
+    </footer>
+    <nav class="menu-inferior" aria-label="Menu de navegação inferior">
+        <ul>
+            <li><a href="{{ url_for('painel') }}" class="menu-item" aria-label="Início"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ url_for('pix') }}" class="menu-item" aria-label="Pix"><i class="fa-brands fa-pix"></i></a></li>
+            <li><a href="{{ url_for('cartoes') }}" class="menu-item" aria-label="Cartões"><i class="fa-regular fa-credit-card"></i></a></li>
+            <li><a href="{{ url_for('perfil') }}" class="menu-item" aria-label="Perfil"><i class="fa-solid fa-user"></i></a></li>
+        </ul>
+    </nav>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

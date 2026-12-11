@@ -1,0 +1,45 @@
+Diario de uso de IA - Projeto Final IntProg 2026
+Banco Master - Banco Digital
+Equipe: Lucas, Nicolas e Frankllin
+Data: 05/12/2026
+
+O que usamos a IA para fazer
+Usamos a IA como apoio para integrar o Python com o front-end em HTML e CSS, usando Flask. O HTML e o CSS ja estavam prontos, com as classes certinhas, e a duvida era como ligar eles com o codigo Python, para as paginas mostrarem os dados e os formularios enviarem os dados para o Python.
+
+Prompt enviado
+"eu ja fiz o codigo html e css, as classes ja estao certinhas, mas eu preciso de ajuda pra integrar o Python com o front end. ate pesquisei e vi que teria que usar flask."
+
+Resposta da IA
+Sim, o Flask e o caminho certo para isso. Ele e quem liga o Python com o HTML. O Python fica com as rotas e com os dados, e o HTML fica so com a aparencia. Para ligar os dois, voce precisa mudar algumas coisas no HTML.
+
+Primeiro, as rotas no HTML nao podem apontar para o arquivo html direto. Em vez de escrever login.html, voce aponta para a rota do Flask. Por exemplo, um link que antes era assim
+<a href="login.html">Entrar</a>
+passa a ser assim
+<a href="/login">Entrar</a>
+Ou, usando o url_for, fica assim
+<a href="{{ url_for('login') }}">Entrar</a>
+O mesmo vale para os outros links, por exemplo /cadastro, /painel e /pix.
+
+Os formularios tambem precisam apontar para a rota. Por exemplo, um formulario de login que antes nao tinha para onde mandar os dados passa a ser assim
+<form action="/login" method="POST">
+  <input type="text" name="cpf">
+  <input type="password" name="senha">
+  <button type="submit">Entrar</button>
+</form>
+O action e a rota do Flask, o method POST e para enviar os dados, e o name de cada input e o nome que o Python vai usar para pegar aquele dado.
+
+O CSS e as imagens tambem mudam. Em vez de escrever o caminho direto, voce usa o url_for para o Flask achar o arquivo na pasta static. Por exemplo
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<img src="{{ url_for('static', filename='img/logo.png') }}">
+
+Depois, para o HTML mostrar os dados que vem do Python, voce usa variaveis com duas chaves. Por exemplo, para o nome na saudacao, voces teriam que usar esse padrao. No Python, voce manda a variavel assim
+return render_template("painel.html", nome=nome)
+E no HTML, no lugar do nome fixo, voce coloca a variavel assim
+<h1>Boa tarde, {{ nome }}!</h1>
+Quando a pagina abrir, o Flask troca {{ nome }} pelo nome que veio do Python. O mesmo padrao serve para os outros dados, por exemplo o saldo
+<p>{{ saldo }}</p>
+No Python voce mandaria assim
+return render_template("painel.html", nome=nome, saldo=saldo)
+E no HTML voce usaria {{ nome }} para o nome e {{ saldo }} para o saldo.
+
+Resumindo, o HTML continua com as mesmas classes e a mesma aparencia, so mudam os links, os formularios e os lugares onde vai aparecer um dado, que passam a usar a rota do Flask e as variaveis com duas chaves.

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Perfil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="perfil-container">
+        <header class="perfil-header">
+            <h1>Meu Perfil</h1>
+        </header>
+        {% if mensagem %}
+            <p class="aviso-erro">{{ mensagem }}</p>
+        {% endif %}
+        <section class="perfil-card-usuario">
+            <div class="usuario-topo">
+                <div class="usuario-avatar">{{ nome[0] }}</div>
+                <div class="usuario-info">
+                    <h2>{{ nome }}</h2>
+                    <span class="usuario-badge">Chave Pix: {{ chave_pix }}</span>
+                </div>
+            </div>
+            <div class="dados-bancarios">
+                <div class="dado-item">
+                    <span>Agência</span>
+                    <strong>0001</strong>
+                </div>
+                <div class="dado-item">
+                    <span>Conta</span>
+                    <strong>{{ conta }}</strong>
+                </div>
+                <div class="dado-item">
+                    <span>Banco</span>
+                    <strong>339 - Master</strong>
+                </div>
+            </div>
+        </section>
+        <section class="perfil-card-usuario">
+            <h3 class="perfil-subtitulo">Alterar senha</h3>
+            <form method="POST" class="form-perfil">
+                <input type="hidden" name="acao" value="alterar_senha">
+                <input type="password" name="senha_atual" class="input-padrao" placeholder="Senha atual" required>
+                <input type="password" name="nova_senha" class="input-padrao" placeholder="Nova senha" required>
+                <button type="submit" class="btn-fatura-primario">Salvar nova senha</button>
+            </form>
+        </section>
+        <form method="POST" class="form-encerrar">
+            <input type="hidden" name="acao" value="encerrar">
+            <button type="submit" class="btn-sair">
+                <i class="fa-solid fa-trash"></i>
+                Encerrar conta
+            </button>
+        </form>
+        <a href="{{ url_for('logout') }}" class="btn-sair">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Sair do aplicativo
+        </a>
+    </main>
+    <footer class="rodape-perfil">
+        <p>&copy; 2026 Banco Master • Atendimento 24h</p>
+    </footer>
+    <nav class="menu-inferior" aria-label="Menu de navegação inferior">
+        <ul>
+            <li><a href="{{ url_for('painel') }}" class="menu-item" aria-label="Início"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ url_for('pix') }}" class="menu-item" aria-label="Pix"><i class="fa-brands fa-pix"></i></a></li>
+            <li><a href="{{ url_for('cartoes') }}" class="menu-item" aria-label="Cartões"><i class="fa-regular fa-credit-card"></i></a></li>
+            <li><a href="{{ url_for('perfil') }}" class="menu-item" aria-current="page" aria-label="Perfil"><i class="fa-solid fa-user"></i></a></li>
+        </ul>
+    </nav>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

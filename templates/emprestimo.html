@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Empréstimo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="emprestimo-header">
+        <h1 class="titulo-pagina">Empréstimo</h1>
+    </header>
+    <main>
+        <section class="emprestimo-card" aria-label="Limite pré-aprovado">
+            <p class="emprestimo-titulo">Limite pré-aprovado (R$)</p>
+            <div class="valor-aprovado">
+                <p>10.000,00</p>
+                <span class="taxa-juros">Taxa de 1,99% a.m.</span>
+            </div>
+            <form class="form-emprestimo" method="POST">
+                <div class="campo-grupo">
+                    <label for="valor-emprestimo">Quanto você precisa? (R$)</label>
+                    <input type="number" step="0.01" id="valor-emprestimo" name="valor" placeholder="Ex: 2000" required>
+                </div>
+                <div class="campo-grupo">
+                    <label for="parcelas">Número de parcelas</label>
+                    <select id="parcelas" name="parcelas" class="input-padrao">
+                        <option value="6">6x</option>
+                        <option value="12" selected>12x</option>
+                        <option value="24">24x</option>
+                        <option value="36">36x</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-contratar">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    CONTRATAR AGORA
+                </button>
+            </form>
+        </section>
+    </main>
+    <footer class="rodape-emprestimo">
+        <p>&copy; 2026 Banco Master • Atendimento 24h</p>
+    </footer>
+    <nav class="menu-inferior" aria-label="Menu de navegação inferior">
+        <ul>
+            <li><a href="{{ url_for('painel') }}" class="menu-item" aria-label="Início"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ url_for('pix') }}" class="menu-item" aria-label="Pix"><i class="fa-brands fa-pix"></i></a></li>
+            <li><a href="{{ url_for('cartoes') }}" class="menu-item" aria-label="Cartões"><i class="fa-regular fa-credit-card"></i></a></li>
+            <li><a href="{{ url_for('perfil') }}" class="menu-item" aria-label="Perfil"><i class="fa-solid fa-user"></i></a></li>
+        </ul>
+    </nav>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Cofrinho</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="cofrinho-header">
+        <h1 class="titulo-pagina">Cofrinho</h1>
+    </header>
+    <main>
+        <section class="cofrinho-card" aria-label="Total guardado no cofrinho">
+            <p class="cofrinho-titulo">
+                Total guardado (R$)
+                <button type="button" id="btn-olho-cofrinho" class="btn-olho" aria-label="ocultar ou mostrar valor">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </p>
+            <div class="valor-guardado">
+                <p id="valor-cofrinho">{{ "%.2f"|format(cofrinho) }}</p>
+            </div>
+            <form method="POST" class="form-cofrinho">
+                <input type="number" step="0.01" name="valor" class="input-padrao" placeholder="Digite o valor (R$)" required>
+                <div class="botoes-cofrinho">
+                    <button type="submit" name="acao" value="guardar" class="btn-guardar">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                        GUARDAR
+                    </button>
+                    <button type="submit" name="acao" value="resgatar" class="btn-resgatar">
+                        RESGATAR
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer class="rodape-cofrinho">
+        <p>&copy; 2026 Banco Master • Atendimento 24h</p>
+    </footer>
+    <nav class="menu-inferior" aria-label="Menu de navegação inferior">
+        <ul>
+            <li><a href="{{ url_for('painel') }}" class="menu-item" aria-label="Início"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ url_for('pix') }}" class="menu-item" aria-label="Pix"><i class="fa-brands fa-pix"></i></a></li>
+            <li><a href="{{ url_for('cartoes') }}" class="menu-item" aria-label="Cartões"><i class="fa-regular fa-credit-card"></i></a></li>
+            <li><a href="{{ url_for('perfil') }}" class="menu-item" aria-label="Perfil"><i class="fa-solid fa-user"></i></a></li>
+        </ul>
+    </nav>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

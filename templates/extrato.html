@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Extrato</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="extrato-header">
+        <h1 class="titulo-pagina">Extrato</h1>
+    </header>
+    <main class="extrato-main">
+        <section class="extrato-card" aria-label="Resumo do período">
+            <p class="extrato-titulo">
+                Saldo disponível (R$)
+                <button type="button" id="btn-olho-extrato" class="btn-olho" aria-label="ocultar ou mostrar saldo">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </p>
+            <div class="saldo-extrato">
+                <p id="valor-extrato">{{ "%.2f"|format(saldo) }}</p>
+            </div>
+        </section>
+        <section class="movimentacoes-salvas">
+            <h2>Histórico</h2>
+            <div class="extrato-tabela-box">
+                <table class="extrato-tabela">
+                    <thead>
+                        <tr>
+                            <th>Movimentação</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mov in movimentacoes %}
+                        <tr class="movimentacao-linha">
+                            <td>
+                                <div class="mov-info">
+                                    <i class="fa-solid fa-money-bill-transfer"></i>
+                                    <p class="mov-nome">{{ mov[0] }}</p>
+                                </div>
+                            </td>
+                            <td><span class="mov-data">{{ mov[1] }}</span></td>
+                            <td>
+                                {% if mov[2] >= 0 %}
+                                    <p class="mov-valor positivo">+ R$ {{ "%.2f"|format(mov[2]) }}</p>
+                                {% else %}
+                                    <p class="mov-valor negativo">- R$ {{ "%.2f"|format(mov[2]|abs) }}</p>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="rodape-extrato">
+        <p>&copy; 2026 Banco Master • Atendimento 24h</p>
+    </footer>
+    <nav class="menu-inferior" aria-label="Menu de navegação inferior">
+        <ul>
+            <li><a href="{{ url_for('painel') }}" class="menu-item" aria-label="Início"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ url_for('pix') }}" class="menu-item" aria-label="Pix"><i class="fa-brands fa-pix"></i></a></li>
+            <li><a href="{{ url_for('cartoes') }}" class="menu-item" aria-label="Cartões"><i class="fa-regular fa-credit-card"></i></a></li>
+            <li><a href="{{ url_for('perfil') }}" class="menu-item" aria-label="Perfil"><i class="fa-solid fa-user"></i></a></li>
+        </ul>
+    </nav>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

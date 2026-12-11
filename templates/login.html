@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Master | Entrar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="pagina-inicial">
+    <header>
+        <nav class="voltar">
+            <a href="/"><i class="fa-solid fa-arrow-left"></i>Voltar</a>
+        </nav>
+    </header>
+    <main>
+        <div class="container-cadastro">
+            <div class="card-cadastro">
+                <div class="card-cadastro-topo">
+                    <a href="/">
+                        <img src="{{ url_for('static', filename='img/logo1.png') }}" alt="Logo do Banco Master" class="logo">
+                    </a>
+                </div>
+                <div class="card-cadastro-conteudo">
+                    <h1>Acessar conta</h1>
+                    <p>Informe seus dados para entrar no Banco Master</p>
+                    {% if erro %}
+                        <p class="aviso-erro">{{ erro }}</p>
+                    {% endif %}
+                    <form id="form-login" class="form-login" method="POST">
+                        <div class="grupo-input">
+                            <label for="login-identificador">CPF / CNPJ</label>
+                            <input type="text" inputmode="numeric" id="login-identificador" name="cpf" placeholder="Digite seu CPF ou CNPJ" maxlength="14" required>
+                        </div>
+                        <div class="grupo-input">
+                            <label for="login-senha">Senha</label>
+                            <input type="password" id="login-senha" name="senha" placeholder="Digite sua senha" required>
+                        </div>
+                        <div class="opcoes-login">
+                            <a href="#" class="esqueci-senha">Esqueci minha senha</a>
+                        </div>
+                        <button type="submit" class="botao-cadastro">Entrar<i class="fa-solid fa-right-to-bracket"></i></button>
+                    </form>
+                    <p class="link-login">
+                        Ainda não tem conta? <a href="/cadastro">Abra sua conta</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="rodape">
+        <p>&copy; 2026 Banco Master • Todos os direitos reservados • <a href="https://www.bcb.gov.br" target="_blank" rel="noopener noreferrer">Banco Central</a></p>
+    </footer>
+</body>
+</html>
