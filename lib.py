@@ -61,3 +61,50 @@ boletos = [
     ["Mensalidade Faculdade", "Vence em 25 Dez - R$ 650,00", 650.00, "fa-graduation-cap"],
 ]
 
+def registrar_historico(conta, descricao, valor):
+    historico.insert(0, [conta, descricao, "Agora", valor])
+    salvar_historico()
+
+def buscar_conta(dado):
+    for i in range(len(usuarios)):
+        if usuarios[i][CONTA] == dado or usuarios[i][CHAVE] == dado:
+            return i
+    return -1
+
+def cadastrar_conta(nome, conta, senha, chave_pix):
+    usuarios.append([nome, conta, senha, chave_pix, 1000.00, 0.00, 500.00, 0.00, 0, False])
+    salvar_usuarios()
+    registrar_historico(conta, "Bonus de Abertura de Conta", 1000.00)
+    return len(usuarios) - 1
+
+def autenticar_usuario(conta_digitada, senha_digitada):
+    indice = buscar_conta(conta_digitada)
+    if indice == -1:
+        return -1, "Conta ou CPF nao encontrado!"
+    if usuarios[indice][BLOQUEADA]:
+        return -1, "Conta bloqueada apos 3 tentativas incorretas!"
+    if usuarios[indice][SENHA] == senha_digitada:
+        usuarios[indice][ERROS] = 0
+        salvar_usuarios()
+        return indice, ""
+    usuarios[indice][ERROS] = usuarios[indice][ERROS] + 1
+    salvar_usuarios()
+    if usuarios[indice][ERROS] >= 3:
+        usuarios[indice][BLOQUEADA] = True
+        salvar_usuarios()
+        return -1, "Senha incorreta! Conta bloqueada por seguranca (3 erros)."
+    return -1, "Senha incorreta! Tentativas restantes: " + str(3 - usuarios[indice][ERROS])
+
+def alterar_senha(indice, senha_atual, nova_senha):
+    if usuarios[indice][SENHA] == senha_atual:
+        usuarios[indice][SENHA] = nova_senha
+        salvar_usuarios()
+        return True, "Senha alterada com sucesso!"
+    return False, "Senha atual incorreta!"
+
+def encerrar_conta(indice):
+    if usuarios[indice][SALDO] == 0 and usuarios[indice][COFRINHO] == 0:
+        usuarios.pop(indice)
+        salvar_usuarios()
+        return True, "Conta encerrada com sucesso!"
+    return False, "Para encerrar, o saldo e o cofrinho precisam estar zerados!"
