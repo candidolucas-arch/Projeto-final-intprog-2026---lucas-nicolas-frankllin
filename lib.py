@@ -108,3 +108,44 @@ def encerrar_conta(indice):
         salvar_usuarios()
         return True, "Conta encerrada com sucesso!"
     return False, "Para encerrar, o saldo e o cofrinho precisam estar zerados!"
+def transferir_pix(indice_origem, destino_busca, valor):
+    if valor <= 0 or valor > usuarios[indice_origem][SALDO]:
+        return False, "Saldo insuficiente ou valor invalido!"
+    indice_destino = buscar_conta(destino_busca)
+    if indice_destino == -1 or indice_destino == indice_origem:
+        return False, "Destinatario nao encontrado!"
+    usuarios[indice_origem][SALDO] = usuarios[indice_origem][SALDO] - valor
+    usuarios[indice_destino][SALDO] = usuarios[indice_destino][SALDO] + valor
+    salvar_usuarios()
+    registrar_historico(usuarios[indice_origem][CONTA], "Pix enviado - " + usuarios[indice_destino][NOME], -valor)
+    registrar_historico(usuarios[indice_destino][CONTA], "Pix recebido - " + usuarios[indice_origem][NOME], valor)
+    return True, "Transferencia realizada!"
+
+def gerenciar_cofrinho(indice, acao, valor):
+    if acao == "guardar" and valor > 0 and valor <= usuarios[indice][SALDO]:
+        usuarios[indice][SALDO] = usuarios[indice][SALDO] - valor
+        usuarios[indice][COFRINHO] = usuarios[indice][COFRINHO] + valor
+        salvar_usuarios()
+        registrar_historico(usuarios[indice][CONTA], "Guardado no Cofrinho", -valor)
+        return True
+    if acao == "resgatar" and valor > 0 and valor <= usuarios[indice][COFRINHO]:
+        usuarios[indice][COFRINHO] = usuarios[indice][COFRINHO] - valor
+        usuarios[indice][SALDO] = usuarios[indice][SALDO] + valor
+        salvar_usuarios()
+        registrar_historico(usuarios[indice][CONTA], "Resgate do Cofrinho", valor)
+        return True
+    if acao == "rendimento":
+        ganho = usuarios[indice][COFRINHO] * 0.01
+        usuarios[indice][COFRINHO] = usuarios[indice][COFRINHO] + ganho
+        salvar_usuarios()
+        registrar_historico(usuarios[indice][CONTA], "Rendimento Cofrinho (1%)", ganho)
+        return True
+    return False
+
+def simular_emprestimo(indice, valor, parcelas):
+    if valor > 0 and valor <= 10000:
+        usuarios[indice][SALDO] = usuarios[indice][SALDO] + valor
+        salvar_usuarios()
+        registrar_historico(usuarios[indice][CONTA], "Emprestimo (" + str(parcelas) + "x)", valor)
+        return True
+    return False

@@ -64,6 +64,72 @@ def perfil():
                 usuario_logado = -1
                 return redirect("/")
     return render_template("perfil.html", nome=usuarios[usuario_logado][NOME], conta=usuarios[usuario_logado][CONTA], chave_pix=usuarios[usuario_logado][CHAVE], mensagem=mensagem)
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/logout")
+def logout():
+    global usuario_logado
+    usuario_logado = -1
+    return redirect("/")
+
+@app.route("/pix", methods=["GET", "POST"])
+def pix():
+    if usuario_logado == -1:
+        return redirect("/login")
+    if request.method == "POST":
+        valor = float(request.form.get("valor") or 0)
+        sucesso, mensagem = transferir_pix(usuario_logado, request.form.get("chave_pix"), valor)
+        if sucesso:
+            return redirect("/extrato")
+        return render_template("pix.html", mensagem=mensagem)
+    return render_template("pix.html")
+
+@app.route("/cofrinho", methods=["GET", "POST"])
+def cofrinho():
+    if usuario_logado == -1:
+        return redirect("/login")
+    if request.method == "POST":
+        valor = float(request.form.get("valor") or 0)
+        gerenciar_cofrinho(usuario_logado, request.form.get("acao"), valor)
+        return redirect("/cofrinho")
+    return render_template("cofrinho.html", cofrinho=usuarios[usuario_logado][COFRINHO])
+
+@app.route("/boleto", methods=["GET", "POST"])
+def boleto():
+    if usuario_logado == -1:
+        return redirect("/login")
+    mensagem = ""
+    if request.method == "POST":
+        descricao = request.form.get("descricao") or "Boleto"
+        valor = float(request.form.get("valor") or 0)
+        if valor > 0 and valor <= usuarios[usuario_logado][SALDO]:
+            usuarios[usuario_logado][SALDO] = usuarios[usuario_logado][SALDO] - valor
+            salvar_usuarios()
+            registrar_historico(usuarios[usuario_logado][CONTA], "Pagamento Boleto - " + descricao, -valor)
+            return redirect("/extrato")
+        mensagem = "Saldo insuficiente para pagar esse boleto!"
+    return render_template("boleto.html", boletos=boletos, mensagem=mensagem)
+
+@app.route("/emprestimo", methods=["GET", "POST"])
+def emprestimo():
+    if usuario_logado == -1:
+        return redirect("/login")
+    if request.method == "POST":
+        valor = float(request.form.get("valor") or 0)
+        parcelas = int(request.form.get("parcelas") or 12)
+        if simular_emprestimo(usuario_logado, valor, parcelas):
+            return redirect("/extrato")
+    return render_template("emprestimo.html")
+
+@app.route("/cartoes")
+def cartoes():
+    if usuario_logado == -1:
+        return redirect("/login")
+    fatura = usuarios[usuario_logado][FATURA]
+    disponivel = usuarios[usuario_logado][LIMITE] - fatura
+    return render_template("cartoes.html", fatura=fatura, disponivel=disponivel)
 
 if __name__ == "__main__":
     app.run(debug=True)
